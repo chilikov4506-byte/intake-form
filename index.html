@@ -3,171 +3,582 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Безплатно демо | ChilikovWeb</title>
+<title>Заявка за безплатно демо | ChilikovWeb</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1220%22/%3E%3Cg fill=%22none%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M26 32 L11 50 L26 68%22 stroke=%22%233b82f6%22/%3E%3Cpath d=%22M55 39 A14 14 0 1 0 55 61%22 stroke=%22%23f8fafc%22/%3E%3Cpath d=%22M69 32 L63 68%22 stroke=%22%233b82f6%22/%3E%3Cpath d=%22M76 32 L91 50 L76 68%22 stroke=%22%233b82f6%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#0b1a3a; --slate:#1e293b; --muted:#55657e; --subtle:#8b9ab2; --blue:#2563eb; --hair:rgba(37,64,140,.14); --red:#e11d48;
-    --joy:linear-gradient(100deg,#2563eb 0%,#7c3aed 55%,#ec4899 100%);
-    --serif:'Playfair Display',Georgia,serif; --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif; }
-  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:var(--sans); font-weight:300; line-height:1.6; color:var(--slate); min-height:100vh; font-feature-settings:"locl" 0;
-    background:radial-gradient(1200px 600px at 85% -10%,#e4ecff 0%,transparent 60%),radial-gradient(900px 500px at -10% 30%,#f3e8ff 0%,transparent 60%),radial-gradient(800px 500px at 60% 110%,#ffedd5 0%,transparent 60%),#f6f8ff; }
-  input,button { font-family:var(--sans); font-feature-settings:"locl" 0; }
-  header { display:flex; align-items:center; justify-content:space-between; max-width:620px; margin:0 auto; padding:22px 20px 0; }
-  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; font-size:1.25rem; font-weight:500; color:var(--ink); letter-spacing:.01em; }
-  .logo svg { height:26px; width:auto; }
-  .logo b { color:var(--blue); font-weight:500; }
-  .back { font-size:.7rem; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); text-decoration:none; }
-  .back:hover { color:var(--blue); }
-  main { max-width:620px; margin:0 auto; padding:34px 20px 50px; }
-  .eyebrow { font-size:.7rem; font-weight:500; letter-spacing:.38em; text-transform:uppercase; color:var(--blue); text-align:center; margin-bottom:14px; }
-  h1 { font-family:var(--serif); font-weight:500; font-size:clamp(2rem,6vw,2.9rem); line-height:1.1; color:var(--ink); text-align:center; text-wrap:balance; }
-  h1 em { font-style:italic; font-weight:400; background:var(--joy); -webkit-background-clip:text; background-clip:text; color:transparent; padding-right:.06em; }
-  .lead { text-align:center; color:var(--muted); font-size:1.02rem; margin:14px auto 26px; max-width:480px; }
-  .lead strong { color:var(--slate); font-weight:500; }
-  .card { position:relative; background:#fff; border-radius:22px; padding:30px 28px 26px; box-shadow:0 30px 80px rgba(37,64,140,.14),0 0 0 1px rgba(37,64,140,.06); overflow:hidden; }
-  .card::before { content:''; position:absolute; left:0; right:0; top:0; height:4px; background:var(--joy); }
-  .f { margin-bottom:20px; }
-  .lbl { display:block; font-size:.7rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-  .lbl i { font-style:normal; color:var(--blue); margin-left:3px; }
-  .lbl small { text-transform:none; letter-spacing:0; font-size:.82rem; font-weight:300; color:var(--subtle); margin-left:6px; }
-  .f input[type=text],.f input[type=tel] { width:100%; background:#f7f9ff; border:1px solid var(--hair); border-radius:12px; color:var(--ink); font-size:1.05rem; font-weight:400; padding:15px 16px; outline:none; transition:border-color .2s,box-shadow .2s,background .2s; }
-  .f input::placeholder { color:#a3b0c6; }
-  .f input:focus { background:#fff; border-color:#a5b4fc; box-shadow:0 0 0 4px rgba(139,92,246,.12); }
-  .hint { display:block; font-size:.84rem; color:var(--subtle); margin-top:6px; }
-  .err { display:none; color:var(--red); font-size:.84rem; margin-top:6px; }
-  .f.bad input { border-color:rgba(225,29,72,.6); } .f.bad .err { display:block; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chips label { cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
-  .chips input { position:absolute; opacity:0; pointer-events:none; }
-  .chips span { display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border:1px solid var(--hair); border-radius:40px; background:#fff; font-size:.93rem; font-weight:400; color:var(--slate); transition:border-color .2s,box-shadow .2s; }
-  .chips label:hover span { border-color:#b4c6fb; }
-  .chips input:focus-visible + span { outline:2px solid var(--blue); outline-offset:2px; }
-  .chips input:checked + span { border:2px solid transparent; padding:9px 15px; background:linear-gradient(#fff,#fff) padding-box,var(--joy) border-box; box-shadow:0 8px 22px rgba(124,58,237,.16); }
-  .chips input:checked + span::before { content:'✓'; color:#7c3aed; font-size:.8rem; }
-  .send { width:100%; margin-top:6px; border:0; cursor:pointer; border-radius:40px; padding:18px; color:#fff; font-size:.8rem; font-weight:500; letter-spacing:.22em; text-transform:uppercase; background:var(--joy); background-size:160% 100%; box-shadow:0 12px 34px rgba(124,58,237,.3); transition:background-position .5s,transform .3s,box-shadow .3s,opacity .2s; }
-  .send:hover { background-position:100% 0; transform:translateY(-2px); box-shadow:0 16px 44px rgba(124,58,237,.4); }
-  .send:disabled { opacity:.7; pointer-events:none; }
-  .send-err { display:none; margin-top:14px; padding:12px 16px; border-radius:12px; background:#fff1f2; color:#be123c; font-size:.9rem; }
-  .send-err a { color:#be123c; font-weight:500; }
-  .fine { text-align:center; font-size:.8rem; color:var(--subtle); margin-top:14px; }
-  .fine a { color:var(--muted); }
-  .or { display:flex; align-items:center; gap:14px; margin:26px 0 16px; font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--subtle); }
-  .or::before,.or::after { content:''; flex:1; height:1px; background:var(--hair); }
-  .viber { display:flex; align-items:center; justify-content:center; gap:10px; padding:16px; border:1px solid rgba(115,96,242,.45); border-radius:40px; background:#fff; color:#5b46e0; text-decoration:none; font-size:.78rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase; transition:background .2s,color .2s; }
-  .viber:hover { background:#7360f2; color:#fff; }
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:30px; text-align:center; font-size:.85rem; color:var(--muted); }
-  .steps b { display:block; font-family:var(--serif); font-weight:500; font-size:1.3rem; color:var(--blue); }
-  .steps strong { display:block; color:var(--slate); font-weight:500; }
-  footer { text-align:center; font-size:.82rem; color:var(--subtle); padding:0 20px 30px; }
-  footer a { color:var(--blue); text-decoration:none; }
-  @media (max-width:520px) { .card { padding:26px 18px 22px; border-radius:18px; } .back b { display:none; } }
-  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  :root {
+    --ink: #0b1a3a; --text: #1e293b; --muted: #55657e; --subtle: #8b9ab2;
+    --blue: #2563eb; --violet: #7c3aed; --pink: #ec4899; --green: #10b981; --red: #e11d48;
+    --field: #f7f9ff; --hair: rgba(37,64,140,.10); --hair-2: rgba(37,64,140,.17);
+    --joy: linear-gradient(100deg, #2563eb 0%, #7c3aed 55%, #ec4899 100%);
+    --serif: 'Playfair Display', Georgia, serif; --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ease: cubic-bezier(.22,.61,.36,1); --spring: cubic-bezier(.34,1.56,.64,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { overflow-x: clip; }
+  body { font-family: var(--sans); color: var(--text); min-height: 100vh; line-height: 1.6; font-weight: 300; font-feature-settings: "locl" 0; overflow-x: clip;
+    background: radial-gradient(1200px 600px at 85% -10%, #e4ecff 0%, transparent 60%), radial-gradient(900px 500px at -10% 30%, #f3e8ff 0%, transparent 60%), radial-gradient(800px 500px at 60% 110%, #ffedd5 0%, transparent 60%), #f6f8ff; }
+  input, textarea, button { font-family: var(--sans); font-feature-settings: "locl" 0; }
+  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; opacity: 0; animation: fall var(--d, 1.1s) cubic-bezier(.2,.6,.4,1) forwards; }
+  @keyframes fall { 0% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+
+  /* ── горна лента ── */
+  header { position: relative; z-index: 2; background: rgba(255,255,255,.8); border-bottom: 1px solid var(--hair); }
+  header .wrap { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  header .logo svg { height: 28px; width: auto; display: block; }
+  .back { font-size: .7rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--blue); }
+
+  /* ── интро ── */
+  .intro { padding: 46px 0 30px; text-align: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: .7rem; font-weight: 500; letter-spacing: .42em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  .eyebrow::before, .eyebrow::after { content: ''; width: 30px; height: 1px; background: var(--joy); }
+  .intro h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.1; color: var(--ink); }
+  em.j { font-style: italic; font-weight: 400; background: var(--joy); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .intro p { color: var(--muted); max-width: 540px; margin: 14px auto 0; font-size: 1.02rem; }
+  .intro p strong { color: var(--text); font-weight: 500; }
+  .promise { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 20px; }
+  .promise span { font-size: .82rem; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid var(--hair-2); border-radius: 40px; padding: 6px 14px; }
+  .promise span b { color: var(--green); margin-right: 6px; }
+  .rise { opacity: 0; animation: rise .9s var(--ease) forwards; animation-delay: var(--t, 0s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+  /* ── основно ── */
+  .main { display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: start; padding-bottom: 70px; }
+  .main > * { min-width: 0; }
+  .rail { position: sticky; top: 24px; }
+  .rail ol { list-style: none; border-left: 1px solid var(--hair-2); }
+  .rail li { position: relative; padding: 11px 0 11px 24px; cursor: default; }
+  .rail li::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--joy); transform: scaleY(0); transform-origin: top; transition: transform .6s var(--ease); }
+  .rail li.done::before, .rail li.on::before { transform: scaleY(1); }
+  .rail li.done { cursor: pointer; }
+  .rail .n { font-family: var(--serif); font-style: italic; font-size: .85rem; color: var(--subtle); }
+  .rail .t { display: block; font-size: .95rem; color: var(--muted); }
+  .rail li.on .n { color: var(--violet); } .rail li.on .t { color: var(--ink); font-weight: 500; }
+  .rail li.done .n { color: var(--green); } .rail li.done .n::after { content: ' ✓'; font-style: normal; }
+  .help { margin-top: 24px; padding: 18px; border: 1px solid var(--hair); border-radius: 14px; background: rgba(255,255,255,.75); }
+  .help b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.02rem; color: var(--ink); margin-bottom: 4px; }
+  .help p { font-size: .86rem; color: var(--muted); margin-bottom: 10px; }
+  .help a { font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); text-decoration: none; margin-right: 14px; }
+
+  /* ── „Вашият бъдещ сайт“ ── */
+  .future { margin-top: 24px; }
+  .future .fl { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--subtle); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .future .fl::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: live 1.8s ease-out infinite; }
+  @keyframes live { from { box-shadow: 0 0 0 0 rgba(16,185,129,.5); } to { box-shadow: 0 0 0 8px rgba(16,185,129,0); } }
+  .fsite { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 18px 44px rgba(37,64,140,.16), 0 0 0 1px rgba(37,64,140,.07); transform: rotate(-1.2deg); transition: transform .5s var(--ease); }
+  .fsite:hover { transform: rotate(0) scale(1.02); }
+  .fbar { height: 24px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #eef2fb; }
+  .fbar i { width: 6px; height: 6px; border-radius: 50%; background: #c7d0e3; }
+  .fbar span { margin-left: 6px; flex: 1; height: 14px; border-radius: 7px; background: #fff; font-size: .55rem; color: #7b8aa5; display: flex; align-items: center; padding: 0 8px; overflow: hidden; white-space: nowrap; }
+  .fhero { --fb: #f5f8ff; --fb2: #e6edff; --fa: #2563eb; --ft: #0b1a3a; background: linear-gradient(160deg, var(--fb), var(--fb2)); color: var(--ft); padding: 18px 16px 16px; transition: background .6s, color .6s; }
+  .fhero .fe { font-size: 1.3rem; line-height: 1; }
+  .fhero .fn { font-family: var(--serif); font-size: 1.25rem; line-height: 1.15; margin: 8px 0 4px; word-break: break-word; }
+  .fhero .fs { font-size: .66rem; opacity: .7; }
+  .fhero .fbtn { display: inline-block; margin-top: 12px; background: var(--fa); color: #fff; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; padding: 7px 12px; border-radius: 30px; transition: background .6s; }
+  .fsvc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px; }
+  .fsvc b { display: block; font-weight: 500; font-size: .56rem; color: #475569; background: #f5f7fc; border-radius: 6px; padding: 7px 6px; line-height: 1.25; min-height: 30px; overflow: hidden; }
+  .fsvc b::before { content: ''; display: block; width: 14px; height: 3px; border-radius: 2px; background: var(--fa, #2563eb); margin-bottom: 5px; }
+  .fhero.bump { animation: bump .5s var(--ease); }
+  @keyframes bump { 50% { filter: brightness(1.08); transform: scale(1.015); } }
+  .future-mob { display: none; margin-bottom: 24px; }
+
+  /* ── карта ── */
+  .card { position: relative; background: #fff; border-radius: 22px; box-shadow: 0 30px 80px rgba(37,64,140,.14), 0 0 0 1px rgba(37,64,140,.06); }
+  .card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 22px 22px 0 0; background: var(--joy); transform-origin: left; transform: scaleX(var(--p, .04)); transition: transform .8s var(--ease); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 38px; border-bottom: 1px solid var(--hair); }
+  .count { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--subtle); }
+  .count b { color: var(--blue); font-weight: 500; }
+  .cheer { font-family: var(--serif); font-style: italic; font-size: 1.02rem; color: var(--violet); transition: opacity .3s, transform .3s; }
+  .cheer.swap { opacity: 0; transform: translateY(6px); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 26px; height: 5px; border-radius: 3px; background: var(--hair-2); transition: background .4s; }
+  .dots i.on { background: var(--joy); }
+
+  .step { display: none; padding: 34px 38px 6px; }
+  .step.on { display: block; animation: stepIn .5s var(--ease) both; }
+  .step.on.back-in { animation-name: stepInBack; }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+  @keyframes stepInBack { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+  .step h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.12; color: var(--ink); }
+  .step .sub { color: var(--muted); margin: 8px 0 26px; }
+
+  /* ── полета ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .f { margin-bottom: 24px; }
+  .lbl { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .lbl .req { color: var(--violet); margin-left: 3px; }
+  .lbl small { text-transform: none; letter-spacing: 0; font-size: .82rem; font-weight: 400; color: var(--subtle); margin-left: 6px; }
+  .in { position: relative; }
+  .in input, .in textarea { width: 100%; background: var(--field); border: 1px solid var(--hair-2); border-radius: 12px; color: var(--ink); font-size: 1.02rem; font-weight: 400; padding: 14px 16px; outline: none; transition: border-color .3s, background .3s, box-shadow .3s; }
+  .in textarea { min-height: 104px; resize: vertical; line-height: 1.55; }
+  .in input::placeholder, .in textarea::placeholder { color: #a3b0c6; }
+  .in input:focus, .in textarea:focus { background: #fff; border-color: #a5b4fc; box-shadow: 0 0 0 4px rgba(139,92,246,.12); }
+  .in .ok { position: absolute; right: 14px; top: 15px; width: 20px; height: 20px; border-radius: 50%; background: rgba(16,185,129,.14); color: var(--green); font-size: .7rem; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s var(--spring); pointer-events: none; }
+  .in.valid .ok { opacity: 1; transform: none; }
+  .in.valid input { padding-right: 44px; }
+  .hint { display: block; font-size: .84rem; color: var(--subtle); margin-top: 8px; }
+  .err { display: none; color: var(--red); font-size: .84rem; margin-top: 8px; }
+  .f.bad .err { display: block; }
+  .f.bad .in input, .f.bad .in textarea { border-color: rgba(225,29,72,.55); }
+  .f.bad .tiles, .f.bad .chips { animation: shake .45s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .reveal { display: none; margin-top: 12px; }
+  .reveal.show { display: block; animation: rise .4s var(--ease); }
+
+  /* ── избор с клик ── */
+  .opt { position: relative; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt .box { position: relative; display: flex; height: 100%; background: #fff; border: 2px solid var(--hair-2); border-radius: 16px; transition: border-color .25s, transform .3s var(--ease), box-shadow .3s; }
+  .opt:hover .box { border-color: #b4c6fb; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37,64,140,.1); }
+  .opt input:focus-visible + .box { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .opt input:checked + .box { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, var(--joy) border-box; box-shadow: 0 12px 30px rgba(124,58,237,.18); animation: pop .4s var(--spring); }
+  @keyframes pop { 0% { transform: scale(.97); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tiles .box { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 14px 12px; }
+  .tiles .emo { font-size: 1.45rem; line-height: 1; transition: transform .4s var(--spring); }
+  .tiles .opt input:checked + .box .emo { transform: scale(1.2) rotate(-6deg); }
+  .tiles .nm { font-size: .93rem; font-weight: 400; color: var(--text); line-height: 1.25; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .box { padding: 10px 16px; border-radius: 40px; align-items: center; gap: 8px; font-size: .94rem; font-weight: 400; color: var(--text); }
+  .chips .opt input:checked + .box { color: var(--ink); font-weight: 500; }
+  .chips .opt input:checked + .box::after { content: '✓'; color: var(--violet); font-size: .82rem; }
+
+  .styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .styles .box { flex-direction: column; padding: 10px 10px 12px; gap: 8px; }
+  .sw { height: 46px; display: flex; overflow: hidden; border-radius: 9px; border: 1px solid rgba(0,0,0,.06); }
+  .sw i { flex: 1; } .sw i:first-child { flex: 2.2; }
+  .sw.any { background: repeating-linear-gradient(45deg, #eef2ff 0 8px, #fdf2f8 8px 16px); }
+  .styles .ttl { font-size: .9rem; font-weight: 500; color: var(--ink); line-height: 1.2; }
+
+  .note { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid #dbe4ff; border-radius: 14px; background: linear-gradient(120deg, rgba(37,99,235,.06), rgba(236,72,153,.06)); font-size: .9rem; color: var(--muted); margin-bottom: 24px; line-height: 1.55; }
+  .note b { color: var(--text); font-weight: 500; }
+  .note a { color: var(--blue); font-weight: 500; }
+
+  /* ── навигация ── */
+  .send-err { margin: 0 38px 6px; padding: 12px 16px; border-radius: 12px; background: #fff1f2; color: #be123c; font-size: .9rem; }
+  .send-err a { color: #be123c; font-weight: 500; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 38px 30px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-size: .76rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; padding: 17px 30px; border-radius: 40px; border: 1px solid transparent; cursor: pointer; background: none; color: var(--ink); transition: transform .3s var(--ease), box-shadow .3s, background-position .6s var(--ease), opacity .3s; }
+  .btn-primary { background: var(--joy); background-size: 160% 100%; color: #fff; box-shadow: 0 12px 34px rgba(124,58,237,.3); }
+  .btn-primary:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 16px 44px rgba(124,58,237,.4); }
+  .btn-ghost { border-color: var(--hair-2); }
+  .btn-ghost[hidden] { display: inline-flex !important; visibility: hidden; }
+  .btn.loading { pointer-events: none; opacity: .8; }
+  .btn.loading .arr { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; font-size: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .kbd { font-size: .76rem; color: var(--subtle); }
+  .kbd b { border: 1px solid var(--hair-2); border-radius: 5px; padding: 2px 7px; font-weight: 500; color: var(--muted); font-size: .7rem; }
+
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--hair); padding: 24px 20px; text-align: center; font-size: .82rem; color: var(--subtle); }
+  footer em { font-family: var(--serif); color: var(--ink); font-size: .98rem; display: block; margin-bottom: 4px; }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  @media (max-width: 960px) {
+    .main { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .future-mob { display: block; } .future-mob .future { margin-top: 0; } .future-mob .fsite { transform: none; max-width: 360px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 14px; }
+    header .wrap { height: 60px; } header .logo svg { height: 23px; }
+    .intro { padding: 30px 0 22px; }
+    .card { border-radius: 18px; }
+    .card-top, .step, .nav { padding-left: 20px; padding-right: 20px; }
+    .step { padding-top: 26px; }
+    .cheer, .kbd { display: none; }
+    .grid2 { grid-template-columns: 1fr; }
+    .tiles, .styles { grid-template-columns: 1fr 1fr; }
+    .tiles .opt:last-child { grid-column: 1 / -1; }
+    .nav { position: sticky; bottom: 0; z-index: 5; background: rgba(255,255,255,.97); border-top: 1px solid var(--hair); border-radius: 0 0 18px 18px; padding-top: 12px; padding-bottom: 12px; }
+    .nav .btn { padding: 16px 18px; letter-spacing: .14em; white-space: nowrap; } .nav .btn-primary { flex: 1; }
+    .send-err { margin: 0 20px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rise { opacity: 1; }
+  }
 </style>
 </head>
 <body>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
 <header>
-  <a class="logo" href="https://chilikovweb.com" aria-label="ChilikovWeb — към сайта"><svg viewBox="2 26 98 48" aria-hidden="true"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 30 L8 50 L24 70" stroke="#2563eb"/><path d="M55 38 A15 15 0 1 0 55 62" stroke="#0b1a3a"/><path d="M70 30 L63 70" stroke="#2563eb"/><path d="M78 30 L94 50 L78 70" stroke="#2563eb"/></g></svg><span>chilikov<b>web</b></span></a>
-  <a class="back" href="https://chilikovweb.com">← <b>Към сайта</b></a>
+  <div class="wrap">
+    <a class="logo" href="https://chilikovweb.com" aria-label="ChilikovWeb — към сайта"><svg viewBox="0 26 421 48" height="30" role="img" aria-label="ChilikovWeb"><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M24 30 L8 50 L24 70" stroke="#2563eb"/><path d="M55 38 A15 15 0 1 0 55 62" stroke="#0b1a3a"/><path d="M70 30 L63 70" stroke="#2563eb"/><path d="M78 30 L94 50 L78 70" stroke="#2563eb"/></g><path d="M144.794921875 63.775390625Q143.205078125 64.69921875 141.5185546875 65.1611328125Q139.83203125 65.623046875 138.0703125 65.623046875Q132.484375 65.623046875 129.3369140625 62.271484375Q126.189453125 58.919921875 126.189453125 52.990234375Q126.189453125 47.060546875 129.3369140625 43.708984375Q132.484375 40.357421875 138.0703125 40.357421875Q139.810546875 40.357421875 141.46484375 40.80859375Q143.119140625 41.259765625 144.794921875 42.205078125V46.3515625Q143.2265625 44.955078125 141.6474609375 44.33203125Q140.068359375 43.708984375 138.0703125 43.708984375Q134.353515625 43.708984375 132.35546875 46.115234375Q130.357421875 48.521484375 130.357421875 52.990234375Q130.357421875 57.4375 132.3662109375 59.8544921875Q134.375 62.271484375 138.0703125 62.271484375Q140.1328125 62.271484375 141.765625 61.6376953125Q143.3984375 61.00390625 144.794921875 59.671875ZM171.0703125 50.08984375V65.0H167.095703125V50.08984375Q167.095703125 46.845703125 165.95703125 45.3203125Q164.818359375 43.794921875 162.390625 43.794921875Q159.619140625 43.794921875 158.1259765625 45.7607421875Q156.6328125 47.7265625 156.6328125 51.400390625V65.0H152.6796875V31.5703125H156.6328125V44.546875Q157.685546875 42.484375 159.490234375 41.4208984375Q161.294921875 40.357421875 163.765625 40.357421875Q167.439453125 40.357421875 169.2548828125 42.7744140625Q171.0703125 45.19140625 171.0703125 50.08984375ZM180.48046875 40.9375H190.599609375V61.927734375H198.44140625V65.0H178.8046875V61.927734375H186.646484375V44.009765625H180.48046875ZM186.646484375 31.5703125H190.599609375V36.576171875H186.646484375ZM215.19921875 56.27734375Q215.19921875 58.94140625 216.1767578125 60.294921875Q217.154296875 61.6484375 219.06640625 61.6484375H223.685546875V65.0H218.6796875Q215.134765625 65.0 213.1904296875 62.72265625Q211.24609375 60.4453125 211.24609375 56.27734375V34.427734375H204.908203125V31.333984375H215.19921875ZM233.4609375 40.9375H243.580078125V61.927734375H251.421875V65.0H231.78515625V61.927734375H239.626953125V44.009765625H233.4609375ZM239.626953125 31.5703125H243.580078125V36.576171875H239.626953125ZM259.521484375 31.5703125H263.603515625V50.927734375L273.98046875 40.9375H278.79296875L269.318359375 50.00390625L280.275390625 65.0H275.44140625L266.546875 52.58203125L263.603515625 55.353515625V65.0H259.521484375ZM294.17578125 43.708984375Q291.16796875 43.708984375 289.62109375 46.05078125Q288.07421875 48.392578125 288.07421875 52.990234375Q288.07421875 57.56640625 289.62109375 59.9189453125Q291.16796875 62.271484375 294.17578125 62.271484375Q297.205078125 62.271484375 298.751953125 59.9189453125Q300.298828125 57.56640625 300.298828125 52.990234375Q300.298828125 48.392578125 298.751953125 46.05078125Q297.205078125 43.708984375 294.17578125 43.708984375ZM294.17578125 40.357421875Q299.181640625 40.357421875 301.8349609375 43.6015625Q304.48828125 46.845703125 304.48828125 52.990234375Q304.48828125 59.15625 301.845703125 62.3896484375Q299.203125 65.623046875 294.17578125 65.623046875Q289.169921875 65.623046875 286.52734375 62.3896484375Q283.884765625 59.15625 283.884765625 52.990234375Q283.884765625 46.845703125 286.52734375 43.6015625Q289.169921875 40.357421875 294.17578125 40.357421875ZM309.580078125 40.9375H313.68359375L320.666015625 61.1328125L327.669921875 40.9375H331.7734375L323.22265625 65.0H318.130859375Z" fill="#0b1a3a"/><path d="M333.921875 40.9375H337.83203125L342.021484375 60.380859375L345.458984375 47.962890625H348.83203125L352.3125 60.380859375L356.501953125 40.9375H360.412109375L354.783203125 65.0H351.001953125L347.15625 51.80859375L343.33203125 65.0H339.55078125ZM384.302734375 51.98046875V53.9140625H367.1796875V54.04296875Q367.1796875 57.974609375 369.2314453125 60.123046875Q371.283203125 62.271484375 375.021484375 62.271484375Q376.912109375 62.271484375 378.974609375 61.669921875Q381.037109375 61.068359375 383.37890625 59.84375V63.775390625Q381.123046875 64.69921875 379.0283203125 65.1611328125Q376.93359375 65.623046875 374.978515625 65.623046875Q369.37109375 65.623046875 366.212890625 62.2607421875Q363.0546875 58.8984375 363.0546875 52.990234375Q363.0546875 47.232421875 366.1484375 43.794921875Q369.2421875 40.357421875 374.3984375 40.357421875Q378.99609375 40.357421875 381.6494140625 43.47265625Q384.302734375 46.587890625 384.302734375 51.98046875ZM380.349609375 50.8203125Q380.263671875 47.33984375 378.7060546875 45.5244140625Q377.1484375 43.708984375 374.2265625 43.708984375Q371.369140625 43.708984375 369.521484375 45.599609375Q367.673828125 47.490234375 367.330078125 50.841796875ZM406.625 52.990234375Q406.625 48.392578125 405.1640625 46.05078125Q403.703125 43.708984375 400.845703125 43.708984375Q397.966796875 43.708984375 396.484375 46.0615234375Q395.001953125 48.4140625 395.001953125 52.990234375Q395.001953125 57.544921875 396.484375 59.908203125Q397.966796875 62.271484375 400.845703125 62.271484375Q403.703125 62.271484375 405.1640625 59.9296875Q406.625 57.587890625 406.625 52.990234375ZM395.001953125 44.009765625Q395.947265625 42.248046875 397.6123046875 41.302734375Q399.27734375 40.357421875 401.46875 40.357421875Q405.80859375 40.357421875 408.30078125 43.6982421875Q410.79296875 47.0390625 410.79296875 52.904296875Q410.79296875 58.85546875 408.2900390625 62.2392578125Q405.787109375 65.623046875 401.42578125 65.623046875Q399.27734375 65.623046875 397.6337890625 64.6884765625Q395.990234375 63.75390625 395.001953125 61.970703125V65.0H391.048828125V31.5703125H395.001953125Z" fill="#2563eb"/></svg></a>
+    <a class="back" href="https://chilikovweb.com">← Към сайта</a>
+  </div>
 </header>
 
-<main>
-  <div class="eyebrow">Безплатно демо</div>
-  <h1>Вижте сайта си, <em>преди да платите</em></h1>
-  <p class="lead">Три полета, <strong>под една минута</strong>. Свързваме се до 24 часа и ви изпращаме безплатно демо за 1–2 дни. Без ангажимент.</p>
+<section class="intro">
+  <div class="wrap">
+    <div class="eyebrow rise" style="--t:.05s">Безплатно демо</div>
+    <h1 class="rise" style="--t:.12s">Разкажете ни за <em class="j">вашия бизнес</em></h1>
+    <p class="rise" style="--t:.2s">3 кратки стъпки, около <strong>2 минути</strong>. По тях правим демо на вашия сайт и ви го пращаме за <strong>1–2 дни</strong>.</p>
+    <div class="promise rise" style="--t:.28s"><span><b>✓</b>Безплатно</span><span><b>✓</b>Без ангажимент</span><span><b>✓</b>Направено за вашия бизнес</span></div>
+  </div>
+</section>
 
-  <div class="card">
-    <form id="f" action="https://api.web3forms.com/submit" method="POST" novalidate>
+<div class="wrap main">
+  <aside class="rail rise" style="--t:.35s">
+    <ol id="rail">
+      <li class="on"><span class="n">01</span><span class="t">Вашият бизнес</span></li>
+      <li><span class="n">02</span><span class="t">Вашият сайт</span></li>
+      <li><span class="n">03</span><span class="t">Къде да пратим демото</span></li>
+    </ol>
+    <div class="future"><div class="fl">Вашият бъдещ сайт</div>
+      <div class="fsite"><div class="fbar"><i></i><i></i><i></i><span data-f="url">вашият-бизнес.bg</span></div>
+        <div class="fhero" data-f="hero"><div class="fe" data-f="emo">✨</div><div class="fn" data-f="name">Вашият бизнес</div><div class="fs" data-f="sub">Тук ще се появи вашият сайт</div><span class="fbtn" data-f="btn">Свържете се</span></div>
+        <div class="fsvc" data-f="svc"><b>Услуга 1</b><b>Услуга 2</b><b>Услуга 3</b></div>
+      </div></div>
+    <div class="help">
+      <b>Имате въпрос?</b>
+      <p>Пишете ни, отговаряме бързо.</p>
+      <a href="https://viber.me/359899819682" target="_blank" rel="noopener">Viber →</a><a href="mailto:hello@chilikovweb.com">Имейл →</a>
+    </div>
+  </aside>
+
+  <div class="card rise" id="card" style="--t:.3s">
+    <div class="card-top">
+      <div class="count">Стъпка <b id="stepNo">1</b> от 3</div>
+      <span class="cheer" id="cheer">Да започваме ✨</span>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+
+    <form id="demoForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="49b523ae-21e6-4d06-b2e4-a319756af0f3">
-      <input type="hidden" name="subject" value="Ново запитване от ChilikovWeb (кратка форма)">
-      <input type="hidden" name="paket" id="paket" value="">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
-      <div class="f"><label class="lbl" for="ime">Вашето име<i>*</i></label>
-        <input id="ime" type="text" name="ime" placeholder="Иван Петров" autocomplete="name" required>
-        <div class="err">Моля, напишете името си.</div></div>
+      <!-- 1. БИЗНЕСЪТ -->
+      <section class="step on">
+        <h2>С какво се <em class="j">занимавате?</em></h2>
+        <p class="sub">Колкото по-точно ни кажете, толкова по-ваше ще е демото.</p>
+        <div class="grid2">
+          <div class="f"><label class="lbl" for="f_biz">Име на бизнеса<span class="req">*</span></label><div class="in"><input id="f_biz" type="text" name="biznes" placeholder="напр. Къща за гости „Росенови“" autocomplete="organization" required><span class="ok">✓</span></div><div class="err">Напишете името на бизнеса.</div></div>
+          <div class="f"><label class="lbl" for="f_grad">Град / район<span class="req">*</span></label><div class="in"><input id="f_grad" type="text" name="grad" placeholder="напр. Асеновград" autocomplete="address-level2" required><span class="ok">✓</span></div><div class="err">Напишете града.</div></div>
+        </div>
+        <div class="f" data-group="kategoriya"><span class="lbl">Какъв е бизнесът?<span class="req">*</span></span>
+          <div class="tiles">
+            <label class="opt"><input type="radio" name="kategoriya" value="Къща за гости / Хотел"><span class="box"><span class="emo">🏡</span><span class="nm">Къща за гости / Хотел</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Ресторант / Заведение"><span class="box"><span class="emo">🍽️</span><span class="nm">Ресторант / Заведение</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Сладкарница / Кетъринг"><span class="box"><span class="emo">🎂</span><span class="nm">Сладкарница / Кетъринг</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Майстор / Ремонти"><span class="box"><span class="emo">🔧</span><span class="nm">Майстор / Ремонти</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Строителство"><span class="box"><span class="emo">🏗️</span><span class="nm">Строителство</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Салон / Красота"><span class="box"><span class="emo">💅</span><span class="nm">Салон / Красота</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Магазин / Продукти"><span class="box"><span class="emo">🛍️</span><span class="nm">Магазин / Продукти</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Професионални услуги"><span class="box"><span class="emo">💼</span><span class="nm">Професионални услуги</span></span></label>
+            <label class="opt"><input type="radio" name="kategoriya" value="Друго"><span class="box"><span class="emo">✨</span><span class="nm">Друго</span></span></label>
+          </div>
+          <div class="reveal" id="otherCat"><div class="in"><input type="text" name="kategoriya_drugo" placeholder="Какъв точно? напр. автосервиз, фотограф, йога студио"></div></div>
+          <div class="err">Изберете какъв е бизнесът.</div>
+        </div>
+        <div class="f"><label class="lbl" for="f_opis">Какво предлагате?<span class="req">*</span></label><div class="in"><textarea id="f_opis" name="kakvo_predlagate" placeholder="Изредете основните услуги или продукти, със запетая." required></textarea></div><span class="hint">Основните услуги или продукти, разделени със запетая. Те влизат в демото.</span><div class="err">Напишете поне 2–3 услуги или продукта.</div></div>
+      </section>
 
-      <div class="f"><label class="lbl" for="tel">Телефон или Viber<i>*</i></label>
-        <input id="tel" type="tel" name="telefon" placeholder="08XX XXX XXX" autocomplete="tel" required>
-        <div class="err">Моля, въведете телефон.</div></div>
+      <!-- 2. САЙТЪТ -->
+      <section class="step">
+        <h2>Какво да прави <em class="j">сайтът за вас?</em></h2>
+        <p class="sub">Цъкнете всичко, което ви трябва. Нищо не е окончателно.</p>
+        <div class="f" data-group="klientite_da_mogat"><span class="lbl">Клиентите да могат да…<span class="req">*</span><small>(може няколко)</small></span>
+          <div class="chips">
+            <label class="opt"><input type="checkbox" name="klientite_da_mogat" value="Обаждат се / пишат"><span class="box">📞 ми се обаждат или пишат</span></label>
+            <label class="opt"><input type="checkbox" name="klientite_da_mogat" value="Записват час / резервират"><span class="box">📅 записват час или резервират</span></label>
+            <label class="opt"><input type="checkbox" name="klientite_da_mogat" value="Поръчват онлайн"><span class="box">🛒 поръчват онлайн</span></label>
+            <label class="opt"><input type="checkbox" name="klientite_da_mogat" value="Виждат цени / меню"><span class="box">💶 виждат цени или меню</span></label>
+            <label class="opt"><input type="checkbox" name="klientite_da_mogat" value="Разглеждат снимки"><span class="box">🖼️ разглеждат снимки</span></label>
+            <label class="opt"><input type="checkbox" name="klientite_da_mogat" value="Намират ме в Google"><span class="box">📍 ме намират в Google</span></label>
+          </div>
+          <div class="err">Изберете поне едно.</div>
+        </div>
+        <div class="f"><span class="lbl">Интересува ли ви и нещо от това?<small>(по желание)</small></span>
+          <div class="chips">
+            <label class="opt"><input type="checkbox" name="dopalnitelno" value="Лого"><span class="box">🎨 Лого</span></label>
+            <label class="opt"><input type="checkbox" name="dopalnitelno" value="Сам да сменям цени / меню"><span class="box">✏️ Сам да сменям цени и меню</span></label>
+            <label class="opt"><input type="checkbox" name="dopalnitelno" value="Facebook и Instagram"><span class="box">📱 Facebook и Instagram</span></label>
+            <label class="opt"><input type="checkbox" name="dopalnitelno" value="AI асистент"><span class="box">🤖 AI асистент, който отговаря на клиенти</span></label>
+            <label class="opt"><input type="checkbox" name="dopalnitelno" value="Визитки"><span class="box">🪪 Визитки</span></label>
+          </div>
+        </div>
+        <div class="f"><span class="lbl">Какъв стил ви допада?<small>(по желание)</small></span>
+          <div class="styles">
+            <label class="opt"><input type="radio" name="stil" value="Светъл и чист"><span class="box"><span class="sw"><i style="background:#ffffff"></i><i style="background:#e8f0fc"></i><i style="background:#2563eb"></i><i style="background:#1a3a6b"></i></span><span class="ttl">Светъл и чист</span></span></label>
+            <label class="opt"><input type="radio" name="stil" value="Тъмен и силен"><span class="box"><span class="sw"><i style="background:#1a1f2e"></i><i style="background:#2b3242"></i><i style="background:#e8682a"></i><i style="background:#f4f6fa"></i></span><span class="ttl">Тъмен и силен</span></span></label>
+            <label class="opt"><input type="radio" name="stil" value="Природен и уютен"><span class="box"><span class="sw"><i style="background:#f7f3ed"></i><i style="background:#e3ddd0"></i><i style="background:#2d4a3e"></i><i style="background:#c9a84c"></i></span><span class="ttl">Природен и уютен</span></span></label>
+            <label class="opt"><input type="radio" name="stil" value="Нежен"><span class="box"><span class="sw"><i style="background:#fff5f8"></i><i style="background:#fce8ef"></i><i style="background:#c2185b"></i><i style="background:#2d1f28"></i></span><span class="ttl">Нежен</span></span></label>
+            <label class="opt"><input type="radio" name="stil" value="Луксозен"><span class="box"><span class="sw"><i style="background:#14110f"></i><i style="background:#2a241d"></i><i style="background:#c9a84c"></i><i style="background:#f5f0e8"></i></span><span class="ttl">Луксозен</span></span></label>
+            <label class="opt"><input type="radio" name="stil" value="Вие изберете"><span class="box"><span class="sw any"></span><span class="ttl">Вие изберете</span></span></label>
+          </div>
+        </div>
+        <div class="f"><label class="lbl" for="f_link">Линк към ваш профил<small>(по желание)</small></label><div class="in"><input id="f_link" type="text" name="link_profil" placeholder="Facebook, Instagram, Google Maps, Booking или стар сайт" inputmode="url" autocapitalize="off"></div><span class="hint">Оттам взимаме снимки, лого и цени, за да не ги пращате отделно.</span></div>
+      </section>
 
-      <div class="f"><label class="lbl" for="biz">Вашият бизнес<i>*</i></label>
-        <input id="biz" type="text" name="biznes" placeholder="Име на бизнеса и град" autocomplete="organization" required>
-        <span class="hint">Или сложете линк към Facebook / Google Maps — останалото го намираме сами.</span>
-        <div class="err">Моля, напишете името на бизнеса или сложете линк.</div></div>
+      <!-- 3. КОНТАКТ -->
+      <section class="step">
+        <h2>Къде да пратим <em class="j">демото?</em></h2>
+        <p class="sub">Последна стъпка. Изпращаме ви линк към готовото демо.</p>
+        <div class="future-mob"><div class="future"><div class="fl">Вашият бъдещ сайт</div>
+          <div class="fsite"><div class="fbar"><i></i><i></i><i></i><span data-f="url">вашият-бизнес.bg</span></div>
+            <div class="fhero" data-f="hero"><div class="fe" data-f="emo">✨</div><div class="fn" data-f="name">Вашият бизнес</div><div class="fs" data-f="sub">Тук ще се появи вашият сайт</div><span class="fbtn" data-f="btn">Свържете се</span></div>
+            <div class="fsvc" data-f="svc"><b>Услуга 1</b><b>Услуга 2</b><b>Услуга 3</b></div>
+          </div></div></div>
+        <div class="grid2">
+          <div class="f"><label class="lbl" for="f_ime">Вашето име<span class="req">*</span></label><div class="in"><input id="f_ime" type="text" name="ime" placeholder="Иван Петров" autocomplete="name" required><span class="ok">✓</span></div><div class="err">Напишете името си.</div></div>
+          <div class="f"><label class="lbl" for="f_tel">Телефон / Viber<span class="req">*</span></label><div class="in"><input id="f_tel" type="tel" name="telefon" placeholder="08XX XXX XXX" autocomplete="tel" required><span class="ok">✓</span></div><div class="err">Въведете телефон.</div></div>
+        </div>
+        <div class="f"><label class="lbl" for="f_mail">Имейл<small>(по желание)</small></label><div class="in"><input id="f_mail" type="email" name="email" placeholder="ivan@example.com" autocomplete="email"></div><div class="err">Имейлът изглежда непълен.</div></div>
+        <div class="f"><span class="lbl">Как да ви пратим демото?</span>
+          <div class="chips">
+            <label class="opt"><input type="radio" name="vruzka" value="Viber" checked><span class="box">💬 Viber</span></label>
+            <label class="opt"><input type="radio" name="vruzka" value="Обаждане"><span class="box">📞 Обаждане</span></label>
+            <label class="opt"><input type="radio" name="vruzka" value="Имейл"><span class="box">✉️ Имейл</span></label>
+          </div>
+        </div>
+        <div class="f"><label class="lbl" for="f_bel">Нещо важно, което да знаем?<small>(по желание)</small></label><div class="in"><textarea id="f_bel" name="belezhki" style="min-height:76px" placeholder="напр. сайт, който харесвате, фирмени цветове, срок"></textarea></div></div>
+        <div class="note"><span>📸</span><span><b>Имате снимки или лого?</b> След като изпратите, пратете ги във <a href="https://viber.me/359899819682" target="_blank" rel="noopener">Viber</a>. С тях демото става наистина ваше.</span></div>
+      </section>
 
-      <div class="f"><span class="lbl">Какво ви трябва?<small>(по желание)</small></span>
-        <div class="chips">
-          <label><input type="checkbox" name="nuzhda" value="Сайт"><span>Сайт</span></label>
-          <label><input type="checkbox" name="nuzhda" value="Видимост в Google"><span>Видимост в Google</span></label>
-          <label><input type="checkbox" name="nuzhda" value="Резервации и форми"><span>Резервации и форми</span></label>
-          <label><input type="checkbox" name="nuzhda" value="AI асистент"><span>AI асистент</span></label>
-          <label><input type="checkbox" name="nuzhda" value="Не съм сигурен"><span>Не съм сигурен</span></label>
-        </div></div>
-
-      <button class="send" id="send" type="submit">Искам безплатно демо →</button>
-      <div class="send-err" id="sendErr"></div>
-      <p class="fine">Използваме данните само за да се свържем с вас. <a href="https://chilikovweb.com" target="_blank" rel="noopener">Политика за поверителност</a></p>
+      <div class="send-err" id="sendErr" hidden></div>
+      <div class="nav">
+        <button type="button" class="btn btn-ghost" id="prev" hidden>← Назад</button>
+        <span class="kbd" id="kbd">Натиснете <b>Enter ↵</b></span>
+        <button type="button" class="btn btn-primary" id="next">Напред <span class="arr">→</span></button>
+      </div>
     </form>
-
-    <div class="or">или</div>
-    <a class="viber" href="https://viber.me/359899819682" target="_blank" rel="noopener">Пишете ни направо във Viber</a>
   </div>
+</div>
 
-  <div class="steps">
-    <div><b>1</b><strong>Отговаряме</strong>до 24 часа</div>
-    <div><b>2</b><strong>Безплатно демо</strong>за 1–2 дни</div>
-    <div><b>3</b><strong>Готов сайт</strong>до 5 работни дни</div>
-  </div>
-</main>
-
-<footer><a href="https://chilikovweb.com">ChilikovWeb</a> · hello&#64;chilikovweb&#46;com · +359 899 819 682</footer>
+<footer><em>Вашият бизнес. Нашата грижа.</em><a href="https://chilikovweb.com">ChilikovWeb</a> · hello&#64;chilikovweb&#46;com · +359 899 819 682</footer>
 
 <script data-cfasync="false">
 (function () {
-  var form = document.getElementById('f'), btn = document.getElementById('send'), errBox = document.getElementById('sendErr');
-  // пакет от линка (?paket=start|pro|proplus)
-  var P = { start: 'Старт', pro: 'Про', proplus: 'Про+' };
-  var p = new URLSearchParams(location.search).get('paket');
-  if (p && P[p]) document.getElementById('paket').value = P[p];
+  var form = document.getElementById('demoForm');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var rail = document.querySelectorAll('#rail li'), dots = document.querySelectorAll('#dots i');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var card = document.getElementById('card'), stepNo = document.getElementById('stepNo'), kbd = document.getElementById('kbd');
+  var cheer = document.getElementById('cheer'), otherCat = document.getElementById('otherCat');
+  var cur = 0, maxSeen = 0, KEY = 'cw_demo_v1';
+  var reduceM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var ok = function (el) {
-    var v = el.value.trim();
-    return el.type === 'tel' ? (v.match(/\d/g) || []).length >= 6 : v.length > 1;
+  // ── проверка
+  var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+  var validField = function (el) {
+    var v = (el.value || '').trim();
+    if (el.type === 'tel') return (v.match(/\d/g) || []).length >= 6;
+    return v.length > 0;
   };
-  form.querySelectorAll('input[required]').forEach(function (el) {
-    el.addEventListener('input', function () { if (ok(el)) el.closest('.f').classList.remove('bad'); });
-  });
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var first = null;
-    form.querySelectorAll('input[required]').forEach(function (el) {
-      var bad = !ok(el); el.closest('.f').classList.toggle('bad', bad);
-      if (bad && !first) first = el;
+  var fieldBad = function (f) {
+    if (f.dataset.group) return !form.querySelector('[name="' + f.dataset.group + '"]:checked');
+    var req = f.querySelector('input[required], textarea[required]');
+    if (req) return !validField(req);
+    var mail = f.querySelector('input[type="email"]');
+    if (mail && mail.value.trim()) return !emailOk(mail.value.trim());
+    return false;
+  };
+  var checkStep = function (i, show) {
+    var ok = true, first = null;
+    steps[i].querySelectorAll('.f').forEach(function (f) {
+      var bad = fieldBad(f);
+      if (show) { f.classList.remove('bad'); if (bad) { void f.offsetWidth; f.classList.add('bad'); } }
+      if (bad) { ok = false; if (!first) first = f; }
     });
-    if (first) { first.focus(); return; }
-    if (form.querySelector('[name="botcheck"]').checked) return;
+    if (show && first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var x = first.querySelector('input:not([type=radio]):not([type=checkbox]), textarea');
+      if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 350);
+    }
+    return ok;
+  };
 
-    var data = {};
-    new FormData(form).forEach(function (v, k) {
-      v = String(v).trim(); if (!v || k === 'botcheck') return;
-      data[k] = data[k] ? data[k] + ', ' + v : v;
-    });
-    btn.disabled = true; btn.textContent = 'Изпращане…'; errBox.style.display = 'none';
+  // ── прогрес
+  var progress = function () {
+    card.style.setProperty('--p', Math.max(.04, Math.min(1, (cur + (checkStep(cur, false) ? 1 : .4)) / steps.length)));
+    rail.forEach(function (li, i) { li.classList.toggle('on', i === cur); li.classList.toggle('done', i !== cur && i <= maxSeen && checkStep(i, false)); });
+    dots.forEach(function (d, i) { d.classList.toggle('on', i <= cur); });
+  };
+
+  // ── конфети
+  var COLORS = ['#2563eb', '#7c3aed', '#ec4899', '#fb923c', '#38bdf8', '#facc15'];
+  var confettiBox = document.getElementById('confetti');
+  var confetti = function (el, n) {
+    if (reduceM) return;
+    var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 80 + Math.random() * (n > 40 ? 300 : 160);
+      c.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;background:' + COLORS[i % COLORS.length] + ';--x:' + Math.round(Math.cos(a) * d) + 'px;--y:' + Math.round(Math.sin(a) * d - 60 + Math.random() * 160) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg;--d:' + (0.9 + Math.random() * .7).toFixed(2) + 's;' + (i % 3 === 0 ? 'border-radius:50%;width:7px;height:7px;' : '');
+      confettiBox.appendChild(c);
+      (function (c) { setTimeout(function () { c.remove(); }, 1800); })(c);
+    }
+  };
+
+  // ── смяна на стъпка
+  var CHEERS = ['Да започваме ✨', 'Сайтът ви вече се оформя 🎨', 'Последна стъпка 🚀'];
+  var show = function (i, dir) {
+    steps[cur].classList.remove('on', 'back-in');
+    cur = i; maxSeen = Math.max(maxSeen, i);
+    var s = steps[cur]; void s.offsetWidth; s.classList.add('on'); if (dir < 0) s.classList.add('back-in');
+    stepNo.textContent = cur + 1;
+    prev.hidden = cur === 0;
+    var last = cur === steps.length - 1;
+    next.innerHTML = last ? 'Искам демото <span class="arr">→</span>' : 'Напред <span class="arr">→</span>';
+    kbd.hidden = last;
+    cheer.classList.add('swap'); setTimeout(function () { cheer.textContent = CHEERS[cur]; cheer.classList.remove('swap'); }, 250);
+    var top = card.getBoundingClientRect().top + window.scrollY - 12;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+    progress(); save();
+  };
+
+  var val = function (n) {
+    var e = form.querySelector('[name="' + n + '"]'); if (!e) return '';
+    if (e.type === 'radio' || e.type === 'checkbox') return Array.prototype.map.call(form.querySelectorAll('[name="' + n + '"]:checked'), function (c) { return c.value; }).join(', ');
+    return e.value.trim();
+  };
+
+  var sending = false;
+  var submit = function () {
+    if (sending || form.querySelector('[name="botcheck"]').checked) return;
+    sending = true;
+    confetti(next, 70);
+    next.classList.add('loading'); next.innerHTML = 'Изпращане <span class="arr"></span>';
+    var fd = new FormData(form), data = {};
+    fd.forEach(function (v, k) { v = String(v).trim(); if (!v || k === 'botcheck') return; data[k] = data[k] ? data[k] + ', ' + v : v; });
+    data.subject = 'Заявка за безплатно демо: ' + (data.biznes || '') + (data.grad ? ' (' + data.grad + ')' : '');
+    data.from_name = 'ChilikovWeb демо форма';
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
-      .then(function (res) { if (res && res.success) location.href = 'thanks.html'; else throw new Error(res && res.message ? res.message : 'грешка'); })
+      .then(function (res) {
+        if (!res || !res.success) throw new Error(res && res.message ? res.message : 'грешка');
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        location.href = 'thanks.html';
+      })
       .catch(function (err) {
-        btn.disabled = false; btn.textContent = 'Опитайте отново →';
-        errBox.style.display = 'block';
-        errBox.innerHTML = 'Заявката не можа да се изпрати (' + String(err.message || err).replace(/[<>&]/g, '') + '). Опитайте отново или ни пишете във <a href="https://viber.me/359899819682" target="_blank" rel="noopener">Viber</a>.';
+        sending = false;
+        next.classList.remove('loading'); next.innerHTML = 'Опитайте отново <span class="arr">→</span>';
+        var m = document.getElementById('sendErr'); m.hidden = false;
+        m.innerHTML = 'Заявката не можа да се изпрати (' + String(err.message || err).replace(/[<>&]/g, '') + '). Опитайте отново или ни пишете във <a href="https://viber.me/359899819682" target="_blank" rel="noopener">Viber</a>.';
       });
+  };
+
+  next.addEventListener('click', function () {
+    if (!checkStep(cur, true)) return;
+    if (cur < steps.length - 1) { confetti(next, 20); return show(cur + 1, 1); }
+    for (var i = 0; i < steps.length; i++) if (!checkStep(i, false)) { show(i, -1); setTimeout(function () { checkStep(cur, true); }, 300); return; }
+    submit();
   });
+  prev.addEventListener('click', function () { if (cur > 0) show(cur - 1, -1); });
+  rail.forEach(function (li, i) { li.addEventListener('click', function () { if (i <= maxSeen && i !== cur) show(i, i < cur ? -1 : 1); }); });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && !e.shiftKey) { e.preventDefault(); next.click(); } });
+  form.addEventListener('submit', function (e) { e.preventDefault(); next.click(); });
+
+  // ── примери според вида бизнес
+  var EX = {
+    'Къща за гости / Хотел': 'напр. 5 двойни стаи и апартамент, механа с камина, барбекю, джакузи, закуска, подходящо за семейства и компании',
+    'Ресторант / Заведение': 'напр. българска кухня, обедно меню, доставка до дома, събития до 60 души',
+    'Сладкарница / Кетъринг': 'напр. торти по поръчка за рождени дни и сватби, стандартни торти, дребни сладки, кетъринг',
+    'Майстор / Ремонти': 'напр. ремонт на бани, плочки, шпакловка и боя, ВиК и ел. услуги, работя в Пловдив и района',
+    'Строителство': 'напр. груб строеж, покриви, саниране, ремонти до ключ, собствена техника',
+    'Салон / Красота': 'напр. маникюр, мигли, вежди, процедури за лице, с предварително записан час',
+    'Магазин / Продукти': 'напр. ръчно изработени букети, подаръчни кошници, доставка в града',
+    'Професионални услуги': 'напр. счетоводство за малки фирми, регистрация на фирми, годишно приключване',
+    'Друго': 'Опишете с няколко думи какво правите и основните услуги или продукти.'
+  };
+  var opis = document.getElementById('f_opis');
+  var onCat = function () {
+    var c = val('kategoriya');
+    if (EX[c]) opis.placeholder = EX[c];
+    otherCat.classList.toggle('show', c === 'Друго');
+  };
+
+  // ── „бъдещият сайт“
+  var STY = {
+    'Светъл и чист': ['#ffffff', '#e8f0fc', '#2563eb', '#1a3a6b'],
+    'Тъмен и силен': ['#1a1f2e', '#2b3242', '#e8682a', '#f4f6fa'],
+    'Природен и уютен': ['#f7f3ed', '#e3ddd0', '#2d4a3e', '#2d4a3e'],
+    'Нежен': ['#fff5f8', '#fce8ef', '#c2185b', '#2d1f28'],
+    'Луксозен': ['#14110f', '#2a241d', '#b8923a', '#f5f0e8']
+  };
+  var DEF = ['#f5f8ff', '#e6edff', '#2563eb', '#0b1a3a'];
+  var EMO = { 'Къща за гости / Хотел': '🏡', 'Ресторант / Заведение': '🍽️', 'Сладкарница / Кетъринг': '🎂', 'Майстор / Ремонти': '🔧', 'Строителство': '🏗️', 'Салон / Красота': '💅', 'Магазин / Продукти': '🛍️', 'Професионални услуги': '💼' };
+  var TR = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sht',ъ:'a',ь:'y',ю:'yu',я:'ya' };
+  var slug = function (s) { return s.toLowerCase().split('').map(function (c) { return TR[c] != null ? TR[c] : c; }).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 26); };
+  var lastSty = '';
+  var paint = function () {
+    var name = val('biznes'), city = val('grad'), cat = val('kategoriya'), sty = val('stil'), can = val('klientite_da_mogat');
+    if (cat === 'Друго') cat = val('kategoriya_drugo');
+    var svc = val('kakvo_predlagate').split(/[,;\n•]+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 3);
+    var col = STY[sty] || DEF;
+    var btn = /резервират/.test(can) ? (/Хотел/.test(cat) ? 'Резервирай' : 'Запази час') : /Поръчват/.test(can) ? 'Поръчай' : /Обаждат/.test(can) ? 'Обадете се' : 'Свържете се';
+    document.querySelectorAll('.fsite').forEach(function (fs) {
+      var q = function (k) { return fs.querySelector('[data-f="' + k + '"]'); };
+      q('url').textContent = (slug(name) || 'вашият-бизнес') + '.bg';
+      q('name').textContent = name || 'Вашият бизнес';
+      q('emo').textContent = EMO[cat] || '✨';
+      q('sub').textContent = [cat, city].filter(Boolean).join(' · ') || 'Тук ще се появи вашият сайт';
+      q('btn').textContent = btn;
+      var h = q('hero'); h.style.setProperty('--fb', col[0]); h.style.setProperty('--fb2', col[1]); h.style.setProperty('--fa', col[2]); h.style.setProperty('--ft', col[3]);
+      fs.style.setProperty('--fa', col[2]);
+      if (sty && sty !== lastSty) { h.classList.remove('bump'); void h.offsetWidth; h.classList.add('bump'); }
+      var b = q('svc').querySelectorAll('b'); for (var i = 0; i < 3; i++) b[i].textContent = svc[i] || ('Услуга ' + (i + 1));
+    });
+    lastSty = sty;
+  };
+
+  // ── чернова в браузъра
+  var tSave = null;
+  var save = function () {
+    try {
+      var d = { step: cur, max: maxSeen, f: {} };
+      form.querySelectorAll('input, textarea').forEach(function (el) {
+        if (el.type === 'hidden' || el.name === 'botcheck' || !el.name) return;
+        if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (d.f[el.name] = d.f[el.name] || []).push(el.value); }
+        else if (el.value) d.f[el.name] = el.value;
+      });
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch (e) {}
+  };
+  var mark = function (el) { var w = el.closest('.in'); if (w && el.required) w.classList.toggle('valid', validField(el)); };
+  var restore = function () {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!d) return;
+      form.querySelectorAll('input, textarea').forEach(function (el) {
+        if (el.type === 'hidden' || el.name === 'botcheck' || !(el.name in d.f)) return;
+        var v = d.f[el.name];
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = [].concat(v).indexOf(el.value) > -1;
+        else { el.value = v; mark(el); }
+      });
+      maxSeen = Math.min(d.max || 0, steps.length - 1);
+      if (d.step) show(Math.min(d.step, steps.length - 1), 1);
+    } catch (e) {}
+  };
+
+  form.addEventListener('input', function (e) {
+    var el = e.target; mark(el);
+    var f = el.closest('.f'); if (f && f.classList.contains('bad') && !fieldBad(f)) f.classList.remove('bad');
+    paint(); progress(); clearTimeout(tSave); tSave = setTimeout(save, 500);
+  });
+  form.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.name === 'kategoriya') onCat();
+    var f = el.closest('.f'); if (f && !fieldBad(f)) f.classList.remove('bad');
+    paint(); progress(); save();
+  });
+
+  // ── предварително попълване от линка: ?biz=Име&grad=Град&ime=Иван
+  restore();
+  var qs = new URLSearchParams(location.search);
+  [['biz', 'biznes'], ['grad', 'grad'], ['ime', 'ime']].forEach(function (p) {
+    var v = qs.get(p[0]), el = form.querySelector('[name="' + p[1] + '"]');
+    if (v && el && !el.value) { el.value = v; mark(el); }
+  });
+  onCat(); paint(); progress();
 })();
 </script>
 </body>
